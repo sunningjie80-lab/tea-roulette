@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#251c19"><meta name="description" content="真实菜单驱动的奶茶盲盒">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>奶茶盲盒 Tea Roulette</title></head>
+<body>
+<header class="top"><div><div class="eyebrow">TEA ROULETTE · DAILY DRINK DRAW</div><h1>奶茶盲盒<span>✦</span></h1><p id="dateLine">今天喝点什么？</p></div><button class="iconbtn" id="settingsBtn">☷</button></header>
+<main>
+<section class="hero"><div><span class="pill">每日限定 · 9 次机会</span><h2>把选择困难<br>交给运气。</h2><p>从真实菜单中抽出店铺、饮品和糖冰。</p></div><div class="cup">🧋</div></section>
+<section class="panel location"><div><div class="kicker">LOCATION</div><h3>附近的奶茶店</h3><p id="locationText">尚未获取定位</p></div><button class="smallbtn" id="locBtn">获取 GPS</button></section>
+<section class="panel"><div class="head"><div><div class="kicker">TODAY'S DRAW</div><h3>选择时段</h3></div><span class="count" id="totalCount">0 / 9 已抽</span></div>
+<div class="tabs"><button class="tab active" data-slot="morning">☀️ 上午 <b id="morningCount">0/3</b></button><button class="tab" data-slot="noon">🌤 中午 <b id="noonCount">0/3</b></button><button class="tab" data-slot="evening">🌙 晚上 <b id="eveningCount">0/3</b></button></div>
+<div class="drawarea"><p id="slotCaption">上午 · 还有 3 次机会</p><button class="drawbtn" id="drawBtn">✦ 开始抽卡</button><small id="menuHint">当前菜单 0 家店 · 0 款饮品</small></div></section>
+<section class="panel"><div class="head"><div><div class="kicker">YOUR RESULTS</div><h3>今日抽卡结果</h3></div><button class="textbtn" id="exportBtn">导出记录 ↗</button></div><div id="results" class="results"><div class="empty">导入真实菜单后即可开始抽卡。</div></div></section>
+<section class="notice"><b>真实数据规则</b><p>商品图片只使用菜单导入数据中的对应商品图片 URL；没有可验证的原图时显示占位图，不用 AI 图冒充。当前未连接淘宝闪购实时接口。</p></section>
+</main>
+<div class="modal hidden" id="settingsModal"><div class="sheet"><div class="head"><div><div class="kicker">MENU & DATA</div><h2>菜单管理</h2></div><button class="iconbtn" id="closeSettings">×</button></div>
+<p class="muted">导入你从商家授权菜单或其他合规来源取得的 JSON。数据保存在本机。</p>
+<div class="sample"><b>JSON 格式示例</b><pre>[
+ {"store":"门店名称","address":"门店地址",
+  "drinks":[{"name":"商品原名","price":18,
+   "image":"https://商品原图地址",
+   "sugar":["全糖","五分糖","无糖"],
+   "ice":["正常冰","少冰","去冰"]}]}
+]</pre></div>
+<label class="filebtn">导入 JSON 菜单<input id="importFile" type="file" accept=".json,application/json"></label>
+<button class="secondary full" id="demoBtn">载入演示菜单（明确标注演示）</button><button class="danger full" id="clearBtn">清空本机菜单</button>
+<div id="summary" class="summary"></div><p class="muted tiny">定位仅获取设备坐标，不会自动查出淘宝闪购门店。实时门店、SKU、图片同步需要官方接口权限及商家授权，不能绕过平台权限。</p>
+</div></div><div class="toast" id="toast"></div>
+<script src="app.js"></script></body></html>

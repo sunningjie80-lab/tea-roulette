@@ -1,0 +1,10 @@
+{
+  "name": "奶茶盲盒 Tea Roulette",
+  "short_name": "奶茶盲盒",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f3ed",
+  "theme_color": "#251c19",
+  "lang": "zh-CN",
+  "icons": []
+}
